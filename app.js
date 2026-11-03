@@ -11,6 +11,7 @@ const icons = {
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>'
 };
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+const emailHref = () => `mailto:${content.email.trim()}?subject=Portfolio%20inquiry`;
 const theme = slug => `theme-${slug}`;
 const coverDescription = p => p.coverAlt || p.shortTitle + ' project preview';
 function imageTag(url, alt, {eager = false, className = ''} = {}) {
@@ -80,7 +81,7 @@ function home() {
       <p>I’m studying User Experience Research and Design at the University of Michigan, with a background in Electrical and Computer Engineering from Shanghai Jiao Tong University.</p>
       <p>I bring together user research, interaction design, and technical understanding to make complex products easier to use. My experience includes UX internships at LLM Strategies and 51 Careers.</p>
       <p class="about-small">Outside of work, you’ll find me playing basketball or listening to music.</p>
-      <a class="text-link" href="mailto:${content.email}">Let’s connect ${icons.arrow}</a></div>
+      <a class="text-link" data-email-link href="${esc(emailHref())}" aria-label="Email Marty Yu at ${esc(content.email)}">Let’s connect ${icons.arrow}</a></div>
     </section>
   </div>`;
 }
@@ -213,9 +214,30 @@ mobileLayout.addEventListener('change',event=>{const details=main.querySelector(
 window.addEventListener('hashchange',route);
 window.addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(updateProgress);},{passive:true});
 window.addEventListener('resize',updateProgress);
+document.querySelector('#copy-email').addEventListener('click', async event => {
+  const button = event.currentTarget;
+  const email = content?.email.trim() || document.querySelector('[data-email-address]').textContent.trim();
+  const status = document.querySelector('#email-status');
+  try {
+    await navigator.clipboard.writeText(email);
+    button.textContent = 'Copied';
+    status.textContent = 'Email address copied. Paste it into your preferred email service.';
+  } catch {
+    button.textContent = 'Copy email';
+    status.textContent = `Copy isn’t available in this browser. Select and copy ${email} above.`;
+  }
+});
 Promise.all([
   fetch('content.json').then(r=>{if(!r.ok)throw Error('Content unavailable');return r.json();}),
   fetch('media.json').then(r=>r.ok?r.json():{}).catch(()=>({}))
-]).then(([data,images])=>{content=data;media=images;document.querySelector('#resume-link').href=content.resume;route();}).catch(()=>{
+]).then(([data,images])=>{
+  content=data;media=images;
+  document.querySelectorAll('[data-email-link]').forEach(link=>{
+    link.href=emailHref();
+    link.setAttribute('aria-label',`Email Marty Yu at ${content.email}`);
+    if(link.hasAttribute('data-email-address'))link.textContent=content.email;
+  });
+  route();
+}).catch(()=>{
   main.innerHTML='<div class="wrap load-error"><h1>The project content could not load.</h1><p>Please refresh the page or open this preview through its local web server.</p><button type="button" onclick="location.reload()">Try again</button></div>';
 });

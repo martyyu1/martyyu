@@ -34,6 +34,7 @@ main{min-height:60vh}.home-intro{display:grid;grid-template-columns:1.3fr 1fr;ga
 .preview-title{min-height:42px;margin-bottom:8px}
 .viewer-toolbar button{min-height:44px}
 .footer-bottom a{min-height:30px}
+.footer-bottom{align-items:center;flex-wrap:wrap}.footer-contact{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.footer-contact a{overflow-wrap:anywhere}.footer-contact button{background:transparent;border:1px solid #ffffff60;border-radius:3px;color:inherit;font-size:12px;min-height:44px;padding:8px 14px}.footer-contact button:hover{border-color:#b7c7ff;color:#b7c7ff}.email-help{font-size:12px;line-height:1.6;color:#c3d0d4;margin:14px 0 0}
 .case-body section{scroll-margin-top:16px}
 @media(min-width:1600px){.site-header{padding-left:max(var(--gutter),calc((100vw - 1280px)/2));padding-right:max(var(--gutter),calc((100vw - 1280px)/2))}}
 @media(max-width:1100px){.home-intro{gap:5%;padding:60px 0 85px}.intro-copy h1{font-size:clamp(44px,5.5vw,65px)}.preview-image{height:290px;padding:22px}.preview-tabs{gap:14px}.preview-tabs button{font-size:11px}.project-row{gap:6%;margin-bottom:90px}.project-cover{padding:28px}.case-layout{grid-template-columns:175px minmax(0,1fr);gap:5%}.case-hero{height:390px}.about{gap:9%}}
