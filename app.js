@@ -228,7 +228,7 @@ document.querySelector('#copy-email').addEventListener('click', async event => {
   }
 });
 Promise.all([
-  fetch('content.json').then(r=>{if(!r.ok)throw Error('Content unavailable');return r.json();}),
+  fetch('content.json?v=462b015', {cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Content unavailable');return r.json();}),
   fetch('media.json').then(r=>r.ok?r.json():{}).catch(()=>({}))
 ]).then(([data,images])=>{
   content=data;media=images;
