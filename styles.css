@@ -45,3 +45,6 @@ main{min-height:60vh}.home-intro{display:grid;grid-template-columns:1.3fr 1fr;ga
 
 .theme-map{--stage:#f7efe0}
 @media(max-width:800px){.preview-tabs{gap:clamp(9px,3.5vw,20px);flex-wrap:wrap}}
+
+.theme-checkr{--stage:#edf3ef}
+.preview-tabs{flex-wrap:wrap;column-gap:clamp(10px,1.55vw,22px)}

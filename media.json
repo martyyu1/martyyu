@@ -168,5 +168,35 @@
     "preview": "assets/b4d51c7ea1c8.webp",
     "width": 1440,
     "height": 810
+  },
+  "assets/checkr-packing.webp": {
+    "preview": "assets/checkr-packing.webp",
+    "width": 2048,
+    "height": 1389
+  },
+  "assets/checkr-survey.webp": {
+    "preview": "assets/checkr-survey.webp",
+    "width": 1600,
+    "height": 935
+  },
+  "assets/checkr-journey.webp": {
+    "preview": "assets/checkr-journey.webp",
+    "width": 2200,
+    "height": 972
+  },
+  "assets/checkr-create.webp": {
+    "preview": "assets/checkr-create.webp",
+    "width": 2048,
+    "height": 1389
+  },
+  "assets/checkr-locate.webp": {
+    "preview": "assets/checkr-locate.webp",
+    "width": 2048,
+    "height": 1389
+  },
+  "assets/checkr-demo.webp": {
+    "preview": "assets/checkr-demo.webp",
+    "width": 2200,
+    "height": 950
   }
 }

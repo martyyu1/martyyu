@@ -65,7 +65,7 @@ function home() {
           <a class="preview-image ${theme(first.slug)}" href="#/${first.slug}">${imageTag(first.cover, coverDescription(first), {eager:true})}<span class="preview-open" aria-hidden="true">${icons.arrow}</span></a>
           <p class="preview-title">${esc(first.shortTitle)}</p>
         </div>
-        <div class="preview-tabs" role="tablist" aria-label="Preview a project">${content.projects.map((p,i) => `<button id="preview-tab-${p.slug}" role="tab" type="button" aria-selected="${i===0}" aria-controls="project-preview" tabindex="${i===0?'0':'-1'}" data-preview="${p.slug}">${({map:'MAP',greatway:'Greatway',instructure:'Canvas',dearborn:'Dearborn'})[p.slug]}</button>`).join('')}</div>
+        <div class="preview-tabs" role="tablist" aria-label="Preview a project">${content.projects.map((p,i) => `<button id="preview-tab-${p.slug}" role="tab" type="button" aria-selected="${i===0}" aria-controls="project-preview" tabindex="${i===0?'0':'-1'}" data-preview="${p.slug}">${({map:'MAP',checkr:'Checkr',greatway:'Greatway',instructure:'Canvas',dearborn:'Dearborn'})[p.slug]}</button>`).join('')}</div>
       </div>
     </section>
     <section class="selected-work" id="work" aria-labelledby="selected-work">
@@ -228,8 +228,8 @@ document.querySelector('#copy-email').addEventListener('click', async event => {
   }
 });
 Promise.all([
-  fetch('content.json?v=462b015', {cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Content unavailable');return r.json();}),
-  fetch('media.json').then(r=>r.ok?r.json():{}).catch(()=>({}))
+  fetch('content.json?v=checkr1', {cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Content unavailable');return r.json();}),
+  fetch('media.json?v=checkr1').then(r=>r.ok?r.json():{}).catch(()=>({}))
 ]).then(([data,images])=>{
   content=data;media=images;
   document.querySelectorAll('[data-email-link]').forEach(link=>{
